@@ -1,0 +1,63 @@
+# Archivos de bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos virtuales
+venv/
+env/
+.venv/
+.env/
+
+# Paquetes y distribuciones
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Logs
+*.log
+
+# Configuración de IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Configuración de pytest
+.pytest_cache/
+
+# Cachés de herramientas
+.mypy_cache/
+.pyre/
+.pytype/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Entornos y configuraciones secretas
+*.env
+*.dotenv
+.env.*
+.envrc
+
+# Modelos y datos generados
+*.pickle
+*.pkl
+*.h5
+*.db
+
+# Archivos temporales
+*.tmp
+*.swp
+*~
