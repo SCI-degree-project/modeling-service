@@ -10,6 +10,13 @@ logger = logging.getLogger(__name__)
 
 class FinalizePipeline:
     def __init__(self, project_root):
+        """
+        Initializes the final stage of the pipeline: Colorizing the mesh 
+        and exporting the final model to the .glb format.
+        
+        Args:
+            project_root (str): The root folder for input and output files.
+        """
         self.root = Path(project_root)
         self.source_cloud = self.root / "dense" / "filtered.ply"
         self.target_mesh = self.root / "mesh" / "reconstructed_mesh.ply"
@@ -20,20 +27,20 @@ class FinalizePipeline:
         (self.root / "textured").mkdir(parents=True, exist_ok=True)
 
     def run(self):
-        logger.info("--- PASO FINAL: Coloreado y Exportación GLB ---")
+        logger.info("--- FINAL STEP: Coloring and GLB Export ---")
 
         if not self.source_cloud.exists():
-            logger.error("Falta nube filtrada.")
+            logger.error("Missing filtered cloud.")
             return
         
         pcd = o3d.io.read_point_cloud(str(self.source_cloud))
         if len(pcd.colors) == 0:
-            logger.error("La nube no tiene colores. Imposible continuar.")
+            logger.error("The cloud has no colors. Cannot continue.")
             return
         
         mesh = o3d.io.read_triangle_mesh(str(self.target_mesh))
         
-        logger.info("Transfiriendo colores...")
+        logger.info("Transferring colors...")
         pcd_points = np.asarray(pcd.points)
         pcd_colors = np.asarray(pcd.colors)
         mesh_vertices = np.asarray(mesh.vertices)
@@ -44,13 +51,12 @@ class FinalizePipeline:
         assigned_colors = pcd_colors[indices]
         mesh.vertex_colors = o3d.utility.Vector3dVector(assigned_colors)
         
-        logger.info("Colores asignados a la geometría.")
+        logger.info("Colors assigned to geometry.")
 
-        logger.info(f"Guardando como GLB (Recomendado): {self.output_glb}")
+        logger.info(f"Saving as GLB (Recommended for 3D platforms): {self.output_glb}")
         o3d.io.write_triangle_mesh(str(self.output_glb), mesh)
         
-        logger.info("--- PROCESO COMPLETADO ---")
-        logger.info("Busca el archivo 'final_model.glb' y ábrelo.")
+        logger.info("--- PROCESS COMPLETED ---")
 
 if __name__ == "__main__":
     PROJECT_DIR = "pipeline_output"
